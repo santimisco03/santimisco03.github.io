@@ -82,6 +82,14 @@
     .preview.crm .colm i.g { background: var(--brand2); }
     .preview.dash { background: linear-gradient(135deg, #18324a, #1d4a52); }
     .preview.dash i { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(var(--brand2), rgba(57,208,160,.4)); }
+    .preview.pos { background: linear-gradient(135deg, #12304a, #134e4a); align-items: stretch; gap: 10px; }
+    .pos-side { width: 22%; background: rgba(0,0,0,.25); border-radius: 8px; }
+    .pos-main { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .pos-kpis { display: flex; gap: 6px; }
+    .pos-kpis i { flex: 1; height: 34px; border-radius: 6px; background: rgba(255,255,255,.85); }
+    .pos-kpis i:first-child { background: var(--brand2); }
+    .pos-rows { flex: 1; display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,.08); border-radius: 8px; padding: 8px; }
+    .pos-rows i { height: 12px; border-radius: 4px; background: rgba(255,255,255,.55); }
     .pbody { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
     .pbody h3 { margin: 0 0 8px; font-size: 19px; }
     .pbody p { color: var(--muted); font-size: 14px; margin: 0 0 14px; flex: 1; }
@@ -196,6 +204,28 @@
     <div class="kicker" data-es="Proyectos" data-en="Projects">Proyectos</div>
     <h2 data-es="Herramientas que construí para vender mejor" data-en="Tools I built to sell better">Herramientas que construí para vender mejor</h2>
     <div class="projects">
+      <article class="project">
+        <div class="preview pos" aria-hidden="true">
+          <div class="pos-side"></div>
+          <div class="pos-main">
+            <div class="pos-kpis"><i></i><i></i><i></i></div>
+            <div class="pos-rows"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="pbody">
+          <h3 data-es="CajaPyme · Sistema de gestión para comercios" data-en="CajaPyme · Retail management system">CajaPyme · Sistema de gestión para comercios</h3>
+          <p data-es="Punto de venta con facturas A, B y C, IVA y descuentos; stock que se descuenta solo, alertas de mínimo e historial de movimientos; notas de crédito, resumen de comprobantes por tipo y medio de pago, y cierre de caja."
+             data-en="Point of sale with A, B and C invoices, VAT and discounts; auto-updating stock with low-stock alerts and movement history; credit notes, receipt summaries by type and payment method, and cash closing.">
+            Punto de venta con facturas A, B y C, IVA y descuentos; stock que se descuenta solo, alertas de mínimo e historial de movimientos; notas de crédito, resumen de comprobantes por tipo y medio de pago, y cierre de caja.
+          </p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Canvas</span><span class="chip" data-es="Lógica de negocio" data-en="Business logic">Lógica de negocio</span></div>
+          <div class="plinks">
+            <a class="btn primary" href="https://santimisco03.github.io/gestion-comercio/" target="_blank" rel="noopener" data-es="Ver demo" data-en="Live demo">Ver demo</a>
+            <a class="btn" href="https://github.com/santimisco03/gestion-comercio" target="_blank" rel="noopener" data-es="Código" data-en="Code">Código</a>
+          </div>
+        </div>
+      </article>
+
       <article class="project">
         <div class="preview crm" aria-hidden="true">
           <div class="colm"><i></i><i></i><i></i></div>
