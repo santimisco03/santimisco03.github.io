@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santiago Miscovich · Ventas de Software & Tecnología</title>
+  <meta name="description" content="Santiago Miscovich: estudiante de Ingeniería en Sistemas de Información (UTN) con más de 6 años de experiencia en ventas y atención al cliente. Disponible para trabajo remoto.">
+  <meta property="og:title" content="Santiago Miscovich · Ventas de Software & Tecnología">
+  <meta property="og:description" content="Comercial que entiende de software. Ingeniería en Sistemas (UTN) + 6 años en ventas.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bea'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>SM</text></svg>">
+  <style>
+    :root {
+      --bg: #0f1424;
+      --bg2: #151b2f;
+      --card: #1a2138;
+      --ink: #eef1f8;
+      --muted: #9aa4bd;
+      --line: #2a3352;
+      --brand: #5b8cff;
+      --brand2: #39d0a0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(15,20,36,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+    .logo { font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+    .logo span { color: var(--brand); }
+    .links { display: flex; gap: 22px; align-items: center; }
+    .links a { color: var(--muted); font-size: 14px; }
+    .links a:hover { color: var(--ink); text-decoration: none; }
+    .lang { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; }
+    .lang:hover { border-color: var(--brand); }
+
+    /* Hero */
+    .hero { padding: 90px 0 70px; position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -120px; background: radial-gradient(circle, rgba(91,140,255,.28), transparent 65%); pointer-events: none; }
+    .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--brand2); border: 1px solid rgba(57,208,160,.35); border-radius: 999px; padding: 4px 12px; }
+    .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand2); box-shadow: 0 0 0 4px rgba(57,208,160,.18); }
+    h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 18px 0 14px; }
+    h1 .accent { background: linear-gradient(90deg, var(--brand), var(--brand2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--ink); }
+    .btn:hover { text-decoration: none; border-color: var(--brand); }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 50px; }
+    .num { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+    .num strong { display: block; font-size: 28px; }
+    .num span { color: var(--muted); font-size: 13px; }
+
+    /* Sections */
+    section { padding: 70px 0; }
+    section.alt { background: var(--bg2); }
+    .kicker { color: var(--brand2); font-size: 13px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    h2 { font-size: 30px; margin: 6px 0 26px; }
+
+    .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+    .about p { color: var(--muted); margin: 0 0 14px; }
+    .about p strong { color: var(--ink); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .card h3 { margin: 0 0 10px; font-size: 16px; }
+    .checks { list-style: none; padding: 0; margin: 0; }
+    .checks li { padding: 6px 0 6px 26px; position: relative; color: var(--muted); font-size: 14px; }
+    .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--brand2); font-weight: 700; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .project { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-3px); border-color: var(--brand); }
+    .preview { height: 170px; padding: 18px; display: flex; gap: 8px; align-items: flex-end; }
+    .preview.crm { background: linear-gradient(135deg, #1f2a4d, #24345f); align-items: stretch; }
+    .preview.crm .colm { flex: 1; background: rgba(255,255,255,.07); border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+    .preview.crm .colm i { display: block; height: 18px; border-radius: 5px; background: rgba(255,255,255,.85); }
+    .preview.crm .colm i.g { background: var(--brand2); }
+    .preview.dash { background: linear-gradient(135deg, #18324a, #1d4a52); }
+    .preview.dash i { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(var(--brand2), rgba(57,208,160,.4)); }
+    .pbody { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .pbody h3 { margin: 0 0 8px; font-size: 19px; }
+    .pbody p { color: var(--muted); font-size: 14px; margin: 0 0 14px; flex: 1; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(91,140,255,.12); color: #b9ccff; border: 1px solid rgba(91,140,255,.25); }
+    .plinks { display: flex; gap: 10px; }
+    .plinks .btn { padding: 8px 14px; font-size: 14px; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+    .item { position: relative; margin-bottom: 26px; }
+    .item::before { content: ""; position: absolute; left: -25px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg2); border: 3px solid var(--brand); }
+    .item.now::before { border-color: var(--brand2); }
+    .item h3 { margin: 0; font-size: 17px; }
+    .item .when { color: var(--brand2); font-size: 13px; font-weight: 600; }
+    .item p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .skills .chips { margin: 0; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; }
+    .contact .cta { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .links a { display: none; }
+      .about { grid-template-columns: 1fr; }
+      .hero { padding: 60px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Santiago<span>.</span></a>
+    <div class="links">
+      <a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a>
+      <a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a>
+      <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+      <button class="lang" id="lang" aria-label="Cambiar idioma / Change language">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag" data-es="Disponible para trabajo remoto" data-en="Open to remote work">Disponible para trabajo remoto</span>
+    <h1>
+      <span data-es="Vendo tecnología" data-en="I sell technology">Vendo tecnología</span><br>
+      <span class="accent" data-es="porque la entiendo." data-en="because I understand it.">porque la entiendo.</span>
+    </h1>
+    <p class="lead" data-es="Soy Santiago Miscovich, estudiante de Ingeniería en Sistemas de Información en la UTN y comercial con más de 6 años de experiencia en ventas y atención al cliente. Explico software en lenguaje simple y hablo el idioma de clientes y desarrolladores."
+       data-en="I'm Santiago Miscovich, an Information Systems Engineering student at UTN and a sales professional with 6+ years of experience in sales and customer service. I explain software in plain language and speak the language of both clients and developers.">
+      Soy Santiago Miscovich, estudiante de Ingeniería en Sistemas de Información en la UTN y comercial con más de 6 años de experiencia en ventas y atención al cliente. Explico software en lenguaje simple y hablo el idioma de clientes y desarrolladores.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#contacto" data-es="Contactame" data-en="Get in touch">Contactame</a>
+      <a class="btn" href="#proyectos" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+      <a class="btn" href="https://www.linkedin.com/in/santiago-miscovich-3355b536a" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="numbers">
+      <div class="num"><strong>6+</strong><span data-es="años vendiendo" data-en="years in sales">años vendiendo</span></div>
+      <div class="num"><strong>4.º</strong><span data-es="año de Ingeniería en Sistemas" data-en="year of Systems Engineering">año de Ingeniería en Sistemas</span></div>
+      <div class="num"><strong>B2B + B2C</strong><span data-es="software y productos" data-en="software and products">software y productos</span></div>
+      <div class="num"><strong>100%</strong><span data-es="remoto desde Argentina" data-en="remote from Argentina">remoto desde Argentina</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="sobre-mi">
+  <div class="wrap">
+    <div class="kicker" data-es="Sobre mí" data-en="About me">Sobre mí</div>
+    <h2 data-es="Un comercial que entiende de software" data-en="A salesperson who understands software">Un comercial que entiende de software</h2>
+    <div class="about">
+      <div>
+        <p data-es="Desde 2020 tengo mi propio emprendimiento de venta de iPhones: busco clientes, negocio, cierro y hago la postventa. Esa experiencia me enseñó a generar confianza rápido y a construir una cartera que vuelve a comprar."
+           data-en="Since 2020 I've run my own iPhone resale business: I find clients, negotiate, close and handle after-sales. It taught me to build trust quickly and grow a client base that buys again.">
+          Desde 2020 tengo mi propio emprendimiento de venta de iPhones: busco clientes, negocio, cierro y hago la postventa. Esa experiencia me enseñó a generar confianza rápido y a construir una cartera que vuelve a comprar.
+        </p>
+        <p data-es="Hoy soy Partner Comercial de Ledyvas, donde vendo software de gestión a pymes y comercios. Además trabajé en atención al cliente en distintos comercios, donde también armé una tienda online en Tienda Nube."
+           data-en="Today I'm a Commercial Partner at Ledyvas, selling management software to small businesses. I've also worked in customer service at several stores, where I built an online shop on Tienda Nube.">
+          Hoy soy Partner Comercial de Ledyvas, donde vendo software de gestión a pymes y comercios. Además trabajé en atención al cliente en distintos comercios, donde también armé una tienda online en Tienda Nube.
+        </p>
+        <p data-es="Mi formación en sistemas (bases de datos, diseño de sistemas, Python, SQL y JavaScript) me permite entender un producto por dentro y presentarlo con claridad."
+           data-en="My systems background (databases, systems design, Python, SQL and JavaScript) lets me understand a product inside out and present it clearly.">
+          Mi formación en sistemas (bases de datos, diseño de sistemas, Python, SQL y JavaScript) me permite entender un producto por dentro y presentarlo con claridad.
+        </p>
+      </div>
+      <div class="card">
+        <h3 data-es="Busco oportunidades en" data-en="Looking for roles in">Busco oportunidades en</h3>
+        <ul class="checks">
+          <li data-es="Ventas de software · SDR / BDR" data-en="Software sales · SDR / BDR">Ventas de software · SDR / BDR</li>
+          <li data-es="Customer Success y soporte técnico" data-en="Customer Success & technical support">Customer Success y soporte técnico</li>
+          <li data-es="Evaluación y entrenamiento de modelos de IA" data-en="AI model evaluation & training">Evaluación y entrenamiento de modelos de IA</li>
+          <li data-es="Proyectos web y tiendas online" data-en="Websites & online stores">Proyectos web y tiendas online</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="kicker" data-es="Proyectos" data-en="Projects">Proyectos</div>
+    <h2 data-es="Herramientas que construí para vender mejor" data-en="Tools I built to sell better">Herramientas que construí para vender mejor</h2>
+    <div class="projects">
+      <article class="project">
+        <div class="preview crm" aria-hidden="true">
+          <div class="colm"><i></i><i></i><i></i></div>
+          <div class="colm"><i></i><i></i></div>
+          <div class="colm"><i></i><i></i></div>
+          <div class="colm"><i class="g"></i></div>
+        </div>
+        <div class="pbody">
+          <h3 data-es="Mini CRM de Ventas" data-en="Sales Mini CRM">Mini CRM de Ventas</h3>
+          <p data-es="Tablero para seguir clientes desde el primer contacto hasta el cierre: etapas con arrastrar y soltar, métricas de pipeline y tasa de cierre, alertas de seguimientos vencidos y exportación a CSV."
+             data-en="Board to track clients from first contact to close: drag-and-drop stages, pipeline and close-rate metrics, overdue follow-up alerts and CSV export.">
+            Tablero para seguir clientes desde el primer contacto hasta el cierre: etapas con arrastrar y soltar, métricas de pipeline y tasa de cierre, alertas de seguimientos vencidos y exportación a CSV.
+          </p>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">localStorage</span></div>
+          <div class="plinks">
+            <a class="btn primary" href="https://santimisco03.github.io/mini-crm-ventas/" target="_blank" rel="noopener" data-es="Ver demo" data-en="Live demo">Ver demo</a>
+            <a class="btn" href="https://github.com/santimisco03/mini-crm-ventas" target="_blank" rel="noopener" data-es="Código" data-en="Code">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="preview dash" aria-hidden="true">
+          <i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:92%"></i>
+        </div>
+        <div class="pbody">
+          <h3 data-es="Dashboard de Ventas" data-en="Sales Dashboard">Dashboard de Ventas</h3>
+          <p data-es="Análisis de ventas de una tienda de celulares con Python y SQL: carga los datos en SQLite, calcula KPIs (facturación, margen, recompra) y genera un reporte web con gráficos y conclusiones comerciales."
+             data-en="Sales analysis for a phone store with Python and SQL: loads data into SQLite, computes KPIs (revenue, margin, repeat purchases) and builds a web report with charts and business insights.">
+            Análisis de ventas de una tienda de celulares con Python y SQL: carga los datos en SQLite, calcula KPIs (facturación, margen, recompra) y genera un reporte web con gráficos y conclusiones comerciales.
+          </p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">SQLite</span><span class="chip">Chart.js</span></div>
+          <div class="plinks">
+            <a class="btn primary" href="https://santimisco03.github.io/dashboard-ventas/" target="_blank" rel="noopener" data-es="Ver dashboard" data-en="View dashboard">Ver dashboard</a>
+            <a class="btn" href="https://github.com/santimisco03/dashboard-ventas" target="_blank" rel="noopener" data-es="Código" data-en="Code">Código</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="experiencia">
+  <div class="wrap">
+    <div class="kicker" data-es="Experiencia" data-en="Experience">Experiencia</div>
+    <h2 data-es="Dónde trabajé" data-en="Where I've worked">Dónde trabajé</h2>
+    <div class="timeline">
+      <div class="item now">
+        <span class="when" data-es="dic. 2026 – actualidad · Remoto" data-en="Dec 2026 – Present · Remote">dic. 2026 – actualidad · Remoto</span>
+        <h3 data-es="Partner Comercial — Ledyvas" data-en="Commercial Partner — Ledyvas">Partner Comercial — Ledyvas</h3>
+        <p data-es="Venta de software de gestión a pymes: prospección, demostraciones, manejo de objeciones y cierre." data-en="Selling management software to SMBs: prospecting, demos, objection handling and closing.">Venta de software de gestión a pymes: prospección, demostraciones, manejo de objeciones y cierre.</p>
+      </div>
+      <div class="item now">
+        <span class="when" data-es="2020 – actualidad" data-en="2020 – Present">2020 – actualidad</span>
+        <h3 data-es="Fundador y vendedor — Emprendimiento propio (iPhones)" data-en="Founder & Sales — Own business (iPhones)">Fundador y vendedor — Emprendimiento propio (iPhones)</h3>
+        <p data-es="Gestión integral del negocio, ventas por Instagram, WhatsApp y Marketplace, negociación y cartera de clientes por recomendación." data-en="End-to-end business management, sales via Instagram, WhatsApp and Marketplace, negotiation and a referral-based client base.">Gestión integral del negocio, ventas por Instagram, WhatsApp y Marketplace, negociación y cartera de clientes por recomendación.</p>
+      </div>
+      <div class="item">
+        <span class="when" data-es="jul. 2026 – dic. 2026" data-en="Jul 2026 – Dec 2026">jul. 2026 – dic. 2026</span>
+        <h3 data-es="Atención al cliente y administración — Shaaron Studio" data-en="Customer Service & Administration — Shaaron Studio">Atención al cliente y administración — Shaaron Studio</h3>
+        <p data-es="Creé la tienda online en Tienda Nube, atención presencial y online, stock, facturación y cierre de caja." data-en="Built the Tienda Nube online store; in-person and online customer service, inventory, invoicing and cash closing.">Creé la tienda online en Tienda Nube, atención presencial y online, stock, facturación y cierre de caja.</p>
+      </div>
+      <div class="item">
+        <span class="when" data-es="nov. 2025 – mar. 2026" data-en="Nov 2025 – Mar 2026">nov. 2025 – mar. 2026</span>
+        <h3 data-es="Atención al cliente — Leal Pasta" data-en="Customer Service — Leal Pasta">Atención al cliente — Leal Pasta</h3>
+        <p data-es="Atención al público, asesoramiento, stock, facturación y cierre de caja." data-en="Customer service, product advice, inventory, invoicing and cash closing.">Atención al público, asesoramiento, stock, facturación y cierre de caja.</p>
+      </div>
+      <div class="item">
+        <span class="when" data-es="nov. 2024 – mar. 2025" data-en="Nov 2024 – Mar 2025">nov. 2024 – mar. 2025</span>
+        <h3 data-es="Atención al cliente — Isis Minimarket" data-en="Customer Service — Isis Minimarket">Atención al cliente — Isis Minimarket</h3>
+        <p data-es="Atención al público, stock, facturación y cierre de caja." data-en="Customer service, inventory, invoicing and cash closing.">Atención al público, stock, facturación y cierre de caja.</p>
+      </div>
+      <div class="item">
+        <span class="when" data-es="2023 – actualidad · 4.º año" data-en="2023 – Present · 4th year">2023 – actualidad · 4.º año</span>
+        <h3 data-es="Ingeniería en Sistemas de Información — UTN Facultad Regional San Rafael" data-en="Information Systems Engineering — UTN, San Rafael Regional Faculty">Ingeniería en Sistemas de Información — UTN Facultad Regional San Rafael</h3>
+        <p data-es="Programación, bases de datos, análisis y diseño de sistemas, redes y sistemas operativos." data-en="Programming, databases, systems analysis and design, networks and operating systems.">Programación, bases de datos, análisis y diseño de sistemas, redes y sistemas operativos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="kicker" data-es="Habilidades" data-en="Skills">Habilidades</div>
+    <h2 data-es="Lo que sé hacer" data-en="What I do">Lo que sé hacer</h2>
+    <div class="skills">
+      <div class="card">
+        <h3 data-es="Ventas" data-en="Sales">Ventas</h3>
+        <div class="chips">
+          <span class="chip" data-es="Ventas B2B" data-en="B2B sales">Ventas B2B</span>
+          <span class="chip" data-es="Venta de SaaS" data-en="SaaS sales">Venta de SaaS</span>
+          <span class="chip" data-es="Prospección" data-en="Prospecting">Prospección</span>
+          <span class="chip" data-es="Negociación" data-en="Negotiation">Negociación</span>
+          <span class="chip" data-es="Postventa" data-en="After-sales">Postventa</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-es="Tecnología" data-en="Technology">Tecnología</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span>
+          <span class="chip">HTML & CSS</span>
+          <span class="chip" data-es="Bases de datos" data-en="Databases">Bases de datos</span>
+          <span class="chip" data-es="Diseño de sistemas" data-en="Systems design">Diseño de sistemas</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-es="Herramientas" data-en="Tools">Herramientas</h3>
+        <div class="chips">
+          <span class="chip">Microsoft Office</span><span class="chip">Tienda Nube</span><span class="chip">Git & GitHub</span>
+          <span class="chip" data-es="Facturación" data-en="Invoicing">Facturación</span>
+          <span class="chip" data-es="Gestión de stock" data-en="Inventory">Gestión de stock</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-es="Idiomas" data-en="Languages">Idiomas</h3>
+        <div class="chips">
+          <span class="chip" data-es="Español · nativo" data-en="Spanish · native">Español · nativo</span>
+          <span class="chip" data-es="Inglés · intermedio (B1)" data-en="English · intermediate (B1)">Inglés · intermedio (B1)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt contact" id="contacto">
+  <div class="wrap">
+    <div class="kicker" data-es="Contacto" data-en="Contact">Contacto</div>
+    <h2 data-es="¿Trabajamos juntos?" data-en="Let's work together">¿Trabajamos juntos?</h2>
+    <p data-es="Estoy disponible para puestos remotos en ventas de software, Customer Success o proyectos web. Escribime y te respondo en el día."
+       data-en="I'm available for remote roles in software sales, Customer Success or web projects. Reach out and I'll reply the same day.">
+      Estoy disponible para puestos remotos en ventas de software, Customer Success o proyectos web. Escribime y te respondo en el día.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:santimiscovich079@gmail.com" data-es="Enviar email" data-en="Send email">Enviar email</a>
+      <a class="btn" href="https://www.linkedin.com/in/santiago-miscovich-3355b536a" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/santimisco03" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Santiago Miscovich · San Rafael, Mendoza, Argentina</div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById("lang");
+    var lang = "es";
+    try { lang = localStorage.getItem("lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
+    if (lang !== "en") lang = "es";
+
+    function aplicar(l) {
+      document.documentElement.lang = l;
+      document.querySelectorAll("[data-es]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + l);
+      });
+      btn.textContent = l === "es" ? "EN" : "ES";
+      document.title = l === "es"
+        ? "Santiago Miscovich · Ventas de Software & Tecnología"
+        : "Santiago Miscovich · Software Sales & Technology";
+      try { localStorage.setItem("lang", l); } catch (e) {}
+    }
+    btn.addEventListener("click", function () { lang = lang === "es" ? "en" : "es"; aplicar(lang); });
+    aplicar(lang);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
